@@ -1,23 +1,39 @@
-import logo from './logo.svg';
-import './App.css';
+import React, {useState} from "react";
+import RepetitionExercise from "./components/RepetitionExercise";
+import DurationExercise from "./components/DurationExercise";
 
-function App() {
+function App(){
+  const [selectedExercise, setSelectedExercise]=useState(null);
+  const exercises = [
+    {name: "Push Ups", type:"repetition"},
+    {name: "Sit Ups", type:"repetition"},
+    {name: "Plank", type:"duration"},
+    {name: "Jump Rope", type:"duration"},
+  ];
+
+  const renderExercise = ()=> {
+    if (!selectedExercise) return null;
+
+    if (selectedExercise.type === "repetition"){
+      return <RepetitionExercise name={selectedExercise.name}/>;
+    }
+    if (selectedExercise.type === "duration"){
+      return <DurationExercise name={selectedExercise.name}/>;
+    }
+  };
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>Exercise Tracker</h1>
+      {!selectedExercise &&
+        exercises.map((exercise, index)=>(
+          <button
+            key={index}
+            onClick={()=>setSelectedExercise(exercise)}
+          >
+            {exercise.name}
+          </button>
+        ))}
+        {renderExercise()}
     </div>
   );
 }
